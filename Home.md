@@ -2,7 +2,7 @@ Welcome to the SQANTISIM wiki!
 
 ### Table of Contents
 
-- [Overview](https://github.com/jorgemt98/SQANTISIM/blob/main/docs/wiki1.md)
+- [Overview](https://github.com/jorgemt98/SQANTISIM/wiki/Overview)
 - [Requirements and installation](https://github.com/jorgemt98/SQANTISIM/blob/main/docs/wiki2.md)
 - [Parameters summary](https://github.com/jorgemt98/SQANTISIM/blob/main/docs/wiki3.md)
 - [Run SQANTISIM](https://github.com/jorgemt98/SQANTISIM/blob/main/docs/wiki4.md)
