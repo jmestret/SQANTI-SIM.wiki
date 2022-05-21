@@ -1,3 +1,5 @@
+## SQANTISIM usage
+
 #### 1. Activate the conda enviroment
 
 Before running SQANTISIM, you will need to activate the conda environment. If you are running SQANTISIM from the terminal, use:
