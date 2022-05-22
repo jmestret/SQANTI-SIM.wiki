@@ -80,6 +80,8 @@ SQANTISIM makes use of cDNA_Cupcake, which cannot be automatically installed wit
 (SQANTISIM.env)$ cd cDNA_Cupcake
 (SQANTISIM.env)$ python setup.py build
 (SQANTISIM.env)$ python setup.py install
+(SQANTISIM.env)$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence/
+(SQANTISIM.env)$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
 ```
 
 After this, SQANTISIM is ready to use. To use SQANTISIM, just run the scripts directly; it does not require installation for itself. You can check whether the setting up is complete by:
