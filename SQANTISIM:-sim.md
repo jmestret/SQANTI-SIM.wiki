@@ -9,13 +9,58 @@
 
 `sqantisim.py sim` is a wrapper tool that simulates in a controlled way the reads for the experiment you designed with the SQANTISIM *design* mode. This mode takes as input the index file with the expression values, the original reference annotation in GTF format and the reference genome in FASTA format. It will simulate ONT reads ([NanoSim](https://github.com/bcgsc/NanoSim) pipeline), PacBio reads ([IsoSeqSim](https://github.com/yunhaowang/IsoSeqSim) pipeline) and/or Illumina reads ([Polyester](https://github.com/alyssafrazee/polyester) tool).
 
-In the *sim* step, you can simulate in different sequencing depths changing the `--long_count` and `--short_count` parameters. If not used, it will use the values of the *requested_counts* from the index file assigned in the *design* step. NanoSim and IsoSeqSim pipelines have been slightly adapted so we can control exactly how many reads are simulated from each transcript.
+In the *sim* step, you can simulate in different sequencing depths changing the `--long_count` and `--short_count` parameters. If not used, it will use the values of the *requested_counts* from the index file assigned in the *design* step. NanoSim and IsoSeqSim pipelines have been slightly adapted so we can control exactly how many reads are simulated from each transcript and that only aligned reads are simulated.
 
-To simulate ONT transcriptome reads (cDNA / dRNA) we use the NanoSim simulator. It is run using the default NanoSim options, with the basecaller guppy and not modelling intron retention. You can decide with the parameter `--read_type` whether to simulate cDNA or dRNA (default option). The error models used are *human_NA12878_dRNA_Bham1_guppy* and *human_NA12878_cDNA_Bham1_guppy*, taken from the pre-trained models by NanoSim The output reads are given in FASTQ format.
+To simulate ONT transcriptome reads (cDNA / dRNA) we use the NanoSim simulator. It is run using the default NanoSim options, with the basecaller guppy and not modelling intron retention. You can decide with the parameter `--read_type` whether to simulate cDNA or dRNA (default option). The error models used are *human_NA12878_dRNA_Bham1_guppy* and *human_NA12878_cDNA_Bham1_guppy*, taken from the pre-trained models by NanoSim The output reads are given in FASTQ format. The parameters with which NanoSim is run inside SQANTISIM are:
 
-To simulate PacBio Full-length reads, we use the IsoSeqSim simulator. It is run in the normal mode with the 5' end and 3' end completeness of PacBio Sequel and the error rates of PacBio Sequel suggested in the IsoSeqSim GitHub (substitution 1.731%, deletion 1.090% and insertion 2.204%). The output reads are given in FASTA format.
+```
+simulator.py transcriptome \
+    -rt reference_transcriptome \
+    -rg reference_genome \
+    -e expression_file \
+    -c human_NA12878_{dRNA,cDNA}_Bham1_guppy \
+    -o output_file \
+    -n reads_number \
+    -r {dRNA,cDNA} \
+    -b guppy \
+    -t cores \
+    --seed randomizer_seed \
+    --fastq \
+    --no_model_ir
+```
 
-Finally, to simulate Illumina RNA-seq reads, we use the Polyester simulator. It is run using the default options, generating paired-end read of 100 nucleotides length. The error model is uniformly distributed at an error rate of 0.5%.
+To simulate PacBio Full-length reads, we use the IsoSeqSim simulator. It is run in the normal mode with the 5' end and 3' end completeness of PacBio Sequel and the error rates of PacBio Sequel suggested in the IsoSeqSim GitHub (substitution 1.731%, deletion 1.090% and insertion 2.204%). The output reads are given in FASTA format. The parameters with which IsoSeqSim is run inside SQANTISIM are:
+
+```
+isoseqsim \
+    -g reference_genome \
+    -a reference_annotation \
+    --expr expression_file \
+    --c5 5_end_completeness.PacBio-Sequel.tab \
+    --c3 3_end_completeness.PacBio-Sequel.tab \
+    -o output_file \
+    -t PacBio_simulated.tsv \
+    --es 0.01731 \
+    --ed 0.01090 \
+    --ei 0.02204 \
+    -n reads_number \
+    -m normal \
+    --cpu cores \
+    --tempdir temp_isoseqsim \
+    --seed randomizer_seed
+```
+
+Finally, to simulate Illumina RNA-seq reads, we use the Polyester simulator. It is run using the default options, generating paired-end read of 100 nucleotides length. The error model is uniformly distributed at an error rate of 0.5%. The parameters with which Polyester is run inside SQANTISIM are:
+
+```
+simulate_experiment_countmat(
+    reference_transcriptome,
+    readmat = count_matrix,
+    outdir = outpur_directory,
+    paired = TRUE,
+    readlen = 100,
+    seed = randomizer_seed)
+```
 
 The output of this tool is the index file with the number of reads simulated for each transcript and the FASTA or FASTQ files with the simulated reads. It also generates a file assigning the simulated read id to the reference transcript it comes from.
 
