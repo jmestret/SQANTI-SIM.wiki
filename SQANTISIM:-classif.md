@@ -54,7 +54,7 @@ Running the tool with the minimum input will look as follows:
 
 These are the minimum parameters you will need to run `sqantisim.py classif`:
 
-- **Reference annotation** in GTF format (`--gtf`): Annotated transcripts from this file will be taken as input as will be classified in SQANTI3 structural categories. An example of reference transcriptome and it required format is [GENCODE](https://www.gencodegenes.org/).
+- **Reference annotation** in GTF format (`--gtf`): Annotated transcripts from this file will be taken as input as will be classified in SQANTI3 structural categories. An example of reference transcriptome and its required format is [GENCODE](https://www.gencodegenes.org/).
 
 ### Optional input
 
