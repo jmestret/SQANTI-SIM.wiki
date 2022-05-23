@@ -6,4 +6,4 @@
 - [SQANTISIM: design](https://github.com/jorgemt98/SQANTISIM/wiki/SQANTISIM:-design)
 - [SQANTISIM: sim](https://github.com/jorgemt98/SQANTISIM/wiki/SQANTISIM:-sim)
 - [SQANTISIM: eval](https://github.com/jorgemt98/SQANTISIM/wiki/SQANTISIM:-eval)
-- [Example run](https://github.com/jorgemt98/SQANTISIM/wiki/Example-run)
+- [Tutorial](https://github.com/jorgemt98/SQANTISIM/wiki/Tutorial)
