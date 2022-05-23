@@ -10,4 +10,4 @@ Welcome to the SQANTISIM wiki!
 - [SQANTISIM: design](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-design)
 - [SQANTISIM: sim](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-sim)
 - [SQANTISIM: eval](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-eval)
-- [Example run](https://github.com/jmestret/SQANTISIM/wiki/Example-run)
+- [Tutorial](https://github.com/jmestret/SQANTISIM/wiki/Tutorial)
