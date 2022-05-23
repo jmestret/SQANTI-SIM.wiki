@@ -2,12 +2,12 @@
 
 ## Tutorial: transcriptome reconstruction pipeline performance evaluation with SQANTISIM
 
-**Index:**
+This tutorial goes through the SQANTISIM pipeline **from end to end**. It covers the following topics:
 
 - [Classify reference transcripts](#classif)
 - [Design experiment for simulation](#design)
 - [Simulate reads](#sim)
-- [Run a transcriptome reconstruction pipeline](#recons)
+- [Run your transcriptome reconstruction pipeline](#recons)
 - [Evaluate identification and discovery performance](#eval)
 
 ### <a name="classif"></a>Step 1. Classify reference transcripts
