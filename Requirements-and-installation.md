@@ -62,10 +62,10 @@ conda update conda
 
 #### 2. Download and set up SQANTISIM
 
-Clone the [GitHub repository](https://github.com/jorgemt98/SQANTISIM) and create the conda environment with the dependencies.
+Clone the [GitHub repository](https://github.com/jmestret/SQANTISIM) and create the conda environment with the dependencies.
 
 ```
-git clone https://github.com/jorgemt98/SQANTISIM
+git clone https://github.com/jmestret/SQANTISIM
 cd SQANTISIM
 conda env create -f SQANTISIM.conda_env.yml
 source activate SQANTISIM.env
