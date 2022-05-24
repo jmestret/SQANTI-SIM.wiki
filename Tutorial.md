@@ -92,7 +92,8 @@ python sqantisim.py design sample \
     --trans_number 3000 \
     --ISM 500 --NIC 500 --NNC 500 \
     --iso_complex \
-    --diff_exp
+    --diff_exp \
+    --seed 1234
 ```
 
 We will have generated our modified reference annotation (**sqantisim_modified.gtf**) and added the new columns to the index file.
