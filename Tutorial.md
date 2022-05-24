@@ -26,11 +26,12 @@ After activating the Anaconda environment your prompt should look similar to thi
 (SQANTISIM.env)$
 ```
 
-The environment has to be always active when using the SQANTISIM scripts. To finish with the set up, we will add `cDNA_Cupcake/sequence` to `$PYTHONPATH`.
+The environment has to be always active when using the SQANTISIM scripts. To finish with the set up, we will add `cDNA_Cupcake/sequence` and `SQANTISIM` to `$PYTHONPATH`.
 
 ```
 export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence/
 export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
+export PYTHONPATH=$PYTHONPATH:<path_to>/SQANTISIM/
 ```
 
 ### <a name="classif"></a>Step 1. Classify reference transcripts
@@ -55,7 +56,7 @@ This will generate and index file called **sqantisim_index.tsv** with all the tr
 
 ```
 _______________________________________________________________________________
-S Q A N T I - S I M 📊
+S Q A N T I S I M 📊
 
 Classification summary Table 🔎
 _______________________________________________________________________________
@@ -72,7 +73,33 @@ _______________________________________________________________________________
 
 ### <a name="design"></a>Step 2. Design experiment for simulation
 
+In order to simulate novel reads, we first have to decide how many different transcripts from the different structural categories we want to simulate and with which expression levels. This will generate a **modified reference annotation** without the simulated novel transcripts and will add 3 new columns to the index file: (*sim_type*) indicating if the read is in the reference annotation *known* or if we don't have knowledge about it *novel*, (*requested_counts*) the number of reads to be simulated for that transcript and (*requested_tpm*) with the transcripts per million requested for that transcript.
+
+SQANTISIM implements 3 different modes to assign this expression values to the transcripts:
+
+- *equal*: It gives the same expression value to every transcript. Expression levels won't have any variance but you will have a very controlled scenario in which every transcript will be simulated with the same coverage.
+- *custom*: With this mode you are able to give different expression values to novel and known transcripts playing with the parameters of two different negative binomial distributions.
+- *sample*: With this mode, a real sample is mapped with minimap2 to the transcriptome and a expression distribution is generated from the raw counts. In this mode you are able to simulate the same or different expression between novel and known transcripts, and also to reproduce the isoform complexity profile (number of different expressed isoforms per gene).
+
+We will simulate in *sample* mode using a subset of a sample of long read RNA-seq of *Homo sapiens* WTC11 sequenced by Pacific Biosciences Sequel II. This sample was taken from the datasets published at the ENCODE by the LRGASP. We will simulate 1500 known transcripts and 1500 novel transcripts from the three main structural categories of SQANTI3: 500 incomplete splice_match, 500 novel in catalog and 500 novel not in catalog. We will also simulate the isoform complexity distribution and different expression values for novel and known transcripts.
+
+```
+python sqantisim.py design sample \
+    -i sqantisim_index.tsv \
+    --gtf Homo_sapiens.GRCh38.chr12.gtf \
+    --genome Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
+    --pb_reads IsoSeq3_example_reads.fastq \
+    --trans_number 3000 \
+    --ISM 500 --NIC 500 --NNC 500 \
+    --iso_complex \
+    --diff_exp
+```
+
+We will have generated our modified reference annotation (**sqantisim_modified.gtf**) and added the new columns to the index file.
+
 ### <a name="sim"></a>Step 3. Simulate reads
+
+
 
 ### <a name="recons"></a>Step 4. Run a transcriptome reconstruction pipeline
 
