@@ -61,8 +61,8 @@ In this mode, you have three sub-modes that share some common arguments but have
 | --pb_reads/--ont_reads/--mapped_reads | T | str | PacBio or ONT reads for quantification in FASTA, FASTQ or aligned SAM format| |
 | --iso_complex | F | | If used the program will aproximate the empirical isoform complexity (number of isoforms per gene) | |
 | --diff_exp | F | | If used the program will reproduce different expression values for novel and known transcripts | |
-| --low_prob | F | float | Low value of prob vector (used if --diff_exp) | 0.25 |
-| --high_prob | F | float | High value of prob vector (used if --diff_exp) | 0.75 |
+| --low_prob | F | float | Low value of prob vector (used if --diff_exp) | 0.1 |
+| --high_prob | F | float | High value of prob vector (used if --diff_exp) | 0.9 |
 
 ## <a name="sim"></a>sim
 
