@@ -100,8 +100,25 @@ We will have generated our modified reference annotation (**sqantisim_modified.g
 
 ### <a name="sim"></a>Step 3. Simulate reads
 
+We start by choosing from which sequencing platform we want to simulate our long-reads. As we learned from a PacBio sample in the previous step, we are going to simulate PacBio reads. We will also simulate Illumina reads so our transcript identification pipeline can make use of this data to reconstruct the transcript models. As we want to simulate the same number of reads that we requested in the previous step, we want indicate it again this time.
 
+```
+python sqantisim.py sim \
+    -i sqantisim_index.tsv \
+    --gtf Homo_sapiens.GRCh38.chr12.gtf \
+    --genome Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
+    --pb --seed 1234
+```
 
 ### <a name="recons"></a>Step 4. Run a transcriptome reconstruction pipeline
+
+This step is independent from the SQANTISIM pipeline itself. You can continue the tutorial using the provided example dataset and skip this step.
+
+In order to run our transcriptome reconstruction pipeline, we have to ensure that we are using the simulated reads as input and the **modified reference annotation** as reference, so the knowledge of the pipeline is biased. For this tutorial we are going to run the [FLAIR]() pipeline because it will serve as a good example as it uses a reference annotation and short read data to identify transcripts. In case you don't want to install and run FLAIR or any other transcript identification pipeline you can skip this step and follow the tutorial with the supplied example data set.
+
+To install FLAIR refer to its [GitHub](https://github.com/BrooksLabUCSC/flair).
+
+```
+```
 
 ### <a name="eval"></a>Step 5. Evaluate identification and discovery performance
