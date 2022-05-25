@@ -91,7 +91,7 @@ In this mode, you have three sub-modes that share some common arguments but have
 | -o/--output | F | str | Prefix for output index file | sqantisim |
 | -d/--dir | F | str | Directory for output files | . |
 | --short_reads | F | str | File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from Short-Read RNA-Seq | None |
-| --cage_peak | F | str | FANTOM5 Cage Peak (BED format, optional) | None |
+| --CAGE_peak | F | str | FANTOM5 Cage Peak (BED format, optional) | None |
 | --fasta | F | | Use when running SQANTI by using as input a FASTA/FASTQ with the sequences of isoforms | |
 | --aligner_choice | F | str | If --fasta used, choose the aligner to map your isoforms (minimap2, deSALT, gmap, uLTRA) | minimap2 |
 | --min_support | F | int | Minimum number of supporting reads for an isoform | 3 |
