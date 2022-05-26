@@ -1,4 +1,4 @@
-# :warning: UNDER CONSTRUCTION :construction:
+# :construction: UNDER CONSTRUCTION :construction:
 
 ## Tutorial: transcriptome reconstruction pipeline performance evaluation with SQANTISIM
 
@@ -116,9 +116,68 @@ This step is independent from the SQANTISIM pipeline itself. You can continue th
 
 In order to run our transcriptome reconstruction pipeline, we have to ensure that we are using the simulated reads as input and the **modified reference annotation** as reference, so the knowledge of the pipeline is biased. For this tutorial we are going to run the [FLAIR]() pipeline because it will serve as a good example as it uses a reference annotation and short read data to identify transcripts. In case you don't want to install and run FLAIR or any other transcript identification pipeline you can skip this step and follow the tutorial with the supplied example data set.
 
-To install FLAIR refer to its [GitHub](https://github.com/BrooksLabUCSC/flair).
+To install FLAIR refer to its [GitHub](https://github.com/BrooksLabUCSC/flair). As we are going to provide short read data, FLAIR needs a file with the splice-junction support. We will generate it using STAR.
 
 ```
+# Indexing
+STAR \
+    --runMode genomeGenerate \
+    --runThreadN 8 \
+    --genomeDir $genome_dir \
+    --genomeFastaFiles $genome_fasta
+
+# Mapping
+STAR \ 
+    --runThreadN 8 \
+    --genomeDir $genome_dir \
+    --readFilesIn $r1 $r2 \
+    --outFileNamePrefix $out \
+    --alignSJoverhangMin 8  \
+    --alignSJDBoverhangMin 1 \
+    --outFilterType BySJout \
+    --outSAMunmapped Within \
+    --outFilterMultimapNmax 20 \
+    --outFilterMismatchNoverLmax 0.04 \
+    --outFilterMismatchNmax 999 \
+    --alignIntronMin 20 \
+    --alignIntronMax 1000000 \
+    --alignMatesGapMax 1000000 \
+    --sjdbScore 1 \
+    --genomeLoad NoSharedMemory \
+    --outSAMtype BAM SortedByCoordinate \
+    --twopassMode Basic
+```
+
+ We will generate the long-read defined transcriptome with FLAIR in `123` mode using the `--check-splice` option and the other parameters as default.
+
+```
+python flair.py 123 \
+    -r PacBio_simulated.fasta \
+    -g Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
+    -f sqantisim_modified.gtf \
+    --shortread illumina_SJ.out.tab \
+    -o longread_transcriptome \
+    --tempdir temp_flair \
+    --check_splice
 ```
 
 ### <a name="eval"></a>Step 5. Evaluate identification and discovery performance
+
+Finally, we will generate the report with the evaluation metrics of the performance of the pipeline. As we used short read data to reconstruct our transcriptome, we can provide this data to SQANTISIM to generate some plots regarding how it was simulated and used. In order to use short read data, we must input a file of file names separated by space with the paths to the short read FASTQ files.
+
+```
+echo "fastq1 fastq2" > short_reads.fofn
+```
+
+Then we run SQANTIM in *eval* mode.
+
+```
+python sqantisim.py eval \
+    --isoforms longread_transcriptome.gtf \
+    --gtf sqantisim_modified.gtf \
+    --genome Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
+    -i sqantisim_index.tsv \
+    --short_reads short_reads.fofn
+    -d tutorial_eval \
+    --min_support 3
+```
