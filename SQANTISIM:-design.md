@@ -21,7 +21,7 @@ Following the selection of novel and known transcripts to simulate, expression v
 
 ![design_modes](https://github.com/jmestret/SQANTISIM/blob/main/docs/design_modes.png)
 
-SQANTISIM \textit{design} outputs a reduced reference annotation in GTF format and the index file with new columns indicating whether the read is novel or known, as well as the requested expression values for each transcript. **IMPORTANT**: The modified reference annotation must be used as reference by your transcript identification pipeline.
+SQANTISIM _design_ outputs a reduced reference annotation in GTF format and the index file with new columns indicating whether the read is novel or known, as well as the requested expression values for each transcript. **IMPORTANT**: The modified reference annotation must be used as reference by your transcript identification pipeline.
 
 ## <a name="use"></a>Usage
 
