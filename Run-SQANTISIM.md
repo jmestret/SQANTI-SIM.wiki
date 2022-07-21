@@ -1,6 +1,6 @@
 ## SQANTISIM usage
 
-#### 1. Activate the conda enviroment
+#### 1. Activate the conda environment
 
 Before running SQANTISIM, you will need to activate the conda environment. If you are running SQANTISIM from the terminal, use:
 
@@ -32,7 +32,7 @@ To run SQANTISIM, just call the python script `sqantisim.py` and choose one of t
 (SQANTISIM.env)$ modes: classif, design, sim, eval
 ```
 
-Refer to [*Parameters summary*](https://github.com/jmestret/SQANTISIM/wiki/Parameters-summary) for a brief explanation of the arguments and parameters for running SQANTISIM or use `python sqantisim.py <mode> --help`. For a detailed description of the different running modes refer to:
+Refer to [*Parameters summary*](https://github.com/jmestret/SQANTISIM/wiki/Parameters-summary) for a brief explanation of the parameters for running SQANTISIM or use `python sqantisim.py <mode> --help`. For a detailed description of the different modes and how to use them refer to:
 - [SQANTISIM: classif](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-classif)
 - [SQANTISIM: design](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-design)
 - [SQANTISIM: sim](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-sim)
