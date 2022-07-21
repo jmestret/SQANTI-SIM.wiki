@@ -1,12 +1,12 @@
 ## What is SQANTISIM?
 
-*SQANTISIM* is a simulator of controlled novelty and degradation of transcripts sequenced by long reads. It is a wrapper tool for RNA-Seq long-reads simulators such as [IsoSeqSim](https://github.com/yunhaowang/IsoSeqSim) and [NanoSim](https://github.com/bcgsc/NanoSim) (formerly Trans-NanoSim) to simulate transcripts based on the SQANTI3 structural categories ([publication](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5848618/) and [code repository](https://github.com/ConesaLab/SQANTI3)).
+*SQANTISIM* is a simulator of controlled novelty and degradation of transcripts sequenced by long reads. It is a wrapper tool for long-read RNA-seq simulators such as [IsoSeqSim](https://github.com/yunhaowang/IsoSeqSim) and [NanoSim](https://github.com/bcgsc/NanoSim) (formerly Trans-NanoSim) to simulate transcripts based on the SQANTI3 structural categories ([publication](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5848618/) and [code repository](https://github.com/ConesaLab/SQANTI3)).
 
-SQANTISIM aims to simulate novel and degraded transcripts in a controlled way using ground-truth present transcripts in the reference annotation that fit the description of the different SQANTI3 structural categories. SQANTISIM simulates reads from **true annotated transcripts** and modifies the GTF reference annotation pretending that the original transcripts are not annotated (novel). This allows to have a robust ground-truth and also to use **orthogonal data** (Short-read RNA-seq data, CAGE Peak data, polyA motif...) that can be used to support the discovery and reconstruction of this "novel" transcripts that were simulated.
+SQANTISIM uses NanoSim and IsoSeqSim to simulate PacBio cDNA reads and Nanopore cDNA and dRNA reads, and implements a strategy to simulate novel transcripts based on SQANTI structural categories. To simulate reliable novel transcripts, SQANTISIM screens the provided reference annotation to find real transcripts, which, when excluded from the reference but detected in a sequencing experiment, would result in transcripts being labeled as novel or incomplete according to the SQANTI3 classification of structural categories. This allows to have a robust ground truth and also to use **orthogonal data** (Short-read RNA-seq data, CAGE Peak data, poly(A) motifs...) that can be used to support the discovery and reconstruction of these simulated "novel" transcripts.
 
 ![workflow](https://github.com/jmestret/SQANTISIM/blob/main/docs/sqantisim_workflow.png)
 
-SQANTISIM's strategy is based on SQANTI3, being able to simulate in a controlled way the different structural categories of SQANTI3. A detailed explanation of the SQANTI3 structural categories can be found in the [SQANTI3 wiki](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories). Briefly, degraded transcripts with fewer 5' start and/or 3' end exons are classified as an *Incomplete Splice Match* (ISM). On the other hand, novel isoforms are mainly classified as *Novel In Catalog* (NIC) or *Novel Not in Catalog* (NNC). NIC isoforms use a new combination of known donor/acceptor sites, while NNC isoforms have at least one donor or acceptor site that is not annotated. With SQANTISIM we are also able to simulate all the rest structural categories defined by SQANTI3.
+SQANTISIM's strategy is based on the structural categories of SQANTI3. A detailed explanation of the SQANTI3 structural categories can be found in the [SQANTI3 wiki](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories). Briefly, degraded transcripts with fewer 5'/3' end exons are classified as an *Incomplete Splice Match* (ISM). On the other hand, novel isoforms are mainly classified as *Novel In Catalog* (NIC) or *Novel Not in Catalog* (NNC). NIC isoforms use a new combination of known donor/acceptor sites, while NNC isoforms have at least one donor or acceptor site that is not annotated. With SQANTISIM we are also able to simulate all the rest structural categories defined by SQANTI3.
 
 <p align = "center">
 <img src="https://github.com/FJPardoPalacios/public_figures/blob/master/figuras_class_SQ3.png" alt="Trulli" style="width:100%">
@@ -16,30 +16,30 @@ SQANTISIM's strategy is based on SQANTI3, being able to simulate in a controlled
 Figure taken from the SQANTI3 wiki
 </p>
 
-### How it works?
+### How does it work?
 
-The SQANTISIM pipeline consists mainly of 3 different steps: (i) simulate data, (ii) reconstruct the transcriptome with your pipeline and (iii) evaluate the performance of the transcript reconstruction pipeline. `sqantisim.py` is a wrapper script with modules assumed to be run in the following order: classif, design, sim and eval. The first three modules will simulate the data, and the last module will generate the evaluation report.
+SQANTISIM is a wrapper script (_sqantisim.py_) with modules performing different tasks that are run in the following order: (i) the _classif_ stage classifies all the transcripts annotated in the reference GTF for their potential SQANTI3 structural category when they do not match with themselves; (ii) the _design_ module allows the user to specify which known and novel transcripts should be simulated and outputs a reduced GTF file that excludes the "novel" isoforms.; (iii) the _sim_ step runs NanoSim or IsoSeqSim to simulate reads based on the complete reference annotation, and the module _eval_ assesses the accuracy of the long-read reconstructed transcriptome by running SQANTI3 with the reduced GTF and an additional file containing the structural annotation of the simulated novel transcripts.
 
 **1. Transcript classification in SQANTI3 structural category**
 
-This is the first step of the workflow. In this step, the SQANTI3 structural category decision tree is used to classify all the annotated transcripts from a given GTF reference annotation in its potential SQANTI3 structural categories, assigning the query transcript an SQANTI3 structural category assuming it cannot match as a FSM with itself. This will generate an index tab-separated file with all the structural annotations of each transcript from the reference GTF and its potential SQANTI3 structural category.
+The SQANTISIM protocol starts by classifying all the transcripts from a given transcriptome annotation in its potential SQANTI3 structural categories, assigning the query transcript an SQANTI3 structural category assuming it cannot match as FSM with itself. This will generate an index file with the structural annotation of each transcript from the reference annotation and its potential SQANTI3 structural category.
 
 Information about running the classification step can be found at [*SQANTISIM: classif*](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-classif).
 
 **2. Simulation experiment design**
 
-This step takes the reference annotation in GTF format and the index file generated before and modifies the GTF according to the structural categories you want to simulate. It also generates the expression distribution and the TPM values for each transcript that will be simulated.Three different modes can generate transcript TPM values: using a uniform distribution for the count values, using two custom negative binomial distributions (one for the novel transcripts and the other for the known) and simulating the TPM values from the quantification of the expression levels of a transcriptome mapping with Minimap2 against the reference transcriptome.
+Next, a simulation design is suggested. The user selects the structural categories to simulate and the level of novelty, and SQANTISIM modifies the annotation in accordance with those selections. The expression levels are then determined using one of the multiple implemented methods, such as assigning a uniform distribution to the count values, using two custom negative binomial distributions (one for the novel transcripts and the other for the known), or replicating the count levels distribution of a real sequenced sample mapping with Minimap2 against the reference transcriptome. 
 
 Information about running the design step can be found at [*SQANTISIM: design*](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-design).
 
 **3. Data simulation**
 
-This step takes the index file with the requested counts and the original GTF reference annotation and simulates ONT or PacBio reads using NanoSim and IsoSeqSim. You can also simulate Illumina reads using Polyester to support the long-read data. All three simulators use the *requested_tpm* column from the index file to generate the expression values for each read. You must use these simulated reads and the modified GTF reference annotation generated in the *design* step as input for the transcript discovery and reconstruction pipeline you are using.
+This stage uses NanoSim and IsoSeqSim to mimic ONT or PacBio reads using the index file with the requested counts and the original GTF reference annotation. To support long-read data, you may also simulate Illumina reads using Polyester. The *requested_tpm* column from the index file is used by all three simulators to create the expression values for each read. These simulated reads must be used as input for the transcript discovery and reconstruction pipeline you are employing, together with the modified GTF reference annotation created in the *design* step. 
 
 Information about running the simulation step can be found at [*SQANTISIM: sim*](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-sim).
 
 **4. SQANTISIM evaluation report**
 
-Finally, this step takes the modified GTF reference annotation and a GTF with the transcript transcripts model generated by your pipeline. This will run the SQANTI3 pipeline and generate a report with performance metrics on how well the pipeline reconstructed novel and known transcripts and metrics of sensitivity and precision for each SQANTI3 structural category.
+The reduced GTF reference annotation and the transcript models obtained by your pipeline are provided in this final step. With this, the SQANTI3 pipeline will be run, and a report will be produced with performance metrics on how successfully the pipeline recovered novel and well-known transcripts as well as measures of sensitivity and precision for each SQANTI3 structural category. 
 
 Information about running the evaluation step can be found at [*SQANTISIM: eval*](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-eval).
