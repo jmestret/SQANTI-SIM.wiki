@@ -7,13 +7,13 @@
 
 ## <a name="intro"></a>Introduction
 
-`sqantisim.py classif` allows you to classify all transcripts from a GTF reference annotation into its potential SQANTI3 structural category. Structural categories are assigned assuming that the query transcript cannot match itself as if it was a **novel** not annotated transcript.
+The first step of the SQANTISIM simulation workflow is to classify all transcripts from the reference annotation into their potential SQANTI3 structural category. `sqantisim.py classif` screens the input reference transcriptome annotation in GTF format and assigns each transcript the corresponding structural category when not compared with itself as if it was a **novel** not annotated transcript.
 
 ![classif_example](https://github.com/jmestret/SQANTISIM/blob/main/docs/classif_example.png)
 
-Transcripts are classified using the same structural category decision tree as SQANTI3, so it has a **consistent transcript structural classification** with the different SQANTI3 tools. The output of this tool is a tab-separated index file with some structural annotations of all the transcripts from the reference annotation. It will also print a summary table with all the transcripts classified in each structural category.
+Reference transcripts are categorized using the same classification algorithm as SQANTI3, resulting in a **consistent transcript structural classification** across SQANTI3-based tools and isoform structural category definitions in the long-reads field. The classification algorithm is mainly based on the structural annotation of transcripts splice sites, TSS and TTS. Unlike SQANTI3, there is not a minimum reference transcript length in SQANTISIM, allowing short annotated transcripts to serve as a potentially associated reference to other query transcripts.
 
-![decission_tree](https://github.com/jmestret/SQANTISIM/blob/main/docs/sqantisim_class_decision_tree.png)
+SQANTISIM _classif_ outputs a tab-separated index file containing all the reference transcript identifiers, their potential structural category with their associated transcript and gene, and the structural annotation obtained from the reference annotation file. These classified transcripts will later be used to select which novel transcripts to simulate according to the user's preferences. It will also print a summary table with all the transcripts classified in each structural category.
 
 The main purpose of this tool is to be used as part of the SQANTISIM pipeline. However, it can also be helpful for other interests, e.g., the *classif* mode can be used to identify all those redundant transcripts in the annotation that match as FSM with other annotated transcripts, meaning they have the same splice junctions.
 
@@ -36,7 +36,7 @@ optional arguments:
   -h, --help            show this help message and exit
   --gtf GTF             Reference annotation in GTF format
   -o OUTPUT, --output OUTPUT
-                        Prefix for output file
+                        Prefix for the output file
   -d DIR, --dir DIR     Directory for output files (default: .)
   -k CORES, --cores CORES
                         Number of cores to run in parallel
@@ -54,13 +54,13 @@ Running the tool with the minimum input will look as follows:
 
 These are the minimum parameters you will need to run `sqantisim.py classif`:
 
-- **Reference annotation** in GTF format (`--gtf`): Annotated transcripts from this file will be taken as input as will be classified in SQANTI3 structural categories. An example of reference transcriptome and its required format is [GENCODE](https://www.gencodegenes.org/).
+- **Reference annotation** in GTF format (`--gtf`): Annotated transcripts from this file will be taken as input and will be classified in SQANTI3 structural categories. An example of a reference transcriptome and its required format is [GENCODE](https://www.gencodegenes.org/).
 
 ### Optional input
 
 - **Output prefix**(`-o`): The output prefix for the index file. SQANTISIM will use "sqantisim" as the default prefix.
 - **Output directory**(`-d`): Output directory for output files. SQANTISIM will use the directory where the script was run as the default output directory.
-- **Parallelization**(`-k`): Number of cores to run in parallel. Most SQANTISIM modes have code chunks that can be run in parallel. However the default option is to run SQANTISIM in one single thread.
+- **Parallelization**(`-k`): Number of cores to run in parallel. Most SQANTISIM modes have code chunks that can be run in parallel. However, the default option is to run SQANTISIM in one single thread.
 
 ## <a name="out"></a>Output explanation
 
@@ -80,3 +80,4 @@ This is the main index file with the structural annotation of the reference tran
 10. **acceptors**: Start of the junction (if - strand, it will be the end of the junction). Values are 1-based.
 11. **TSS_genomic_coord**: Start site of the transcript. Values are 1-based.
 12. **TTS_genomic_coord**: Termination site of the transcript. Values are 1-based.
+13. **length**: Length of the transcript
