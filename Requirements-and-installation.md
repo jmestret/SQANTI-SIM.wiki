@@ -21,7 +21,9 @@ Following dependencies are required for running *SQANTISIM*:
 
 ![R](https://img.shields.io/badge/R-4.1.2-blue)
 * [polyester](https://github.com/alyssafrazee/polyester) (Tested with version 1.30.0)
-* tidyverse (Tested with version X.X.X)
+* dplyr (Tested with version 1.0.9)
+* ggplot2 (Tested with version 3.3.6)
+* tidyr (Tested with version 1.2.0)
 * DT (Tested with version 0.21)
 * fmsb (Tested with version 0.7.3)
 * griExtra (Tested with version 2.3)
@@ -48,7 +50,7 @@ R --version
 
 ## <a name="installation"></a>Install SQANTISIM
 
-The recommended way to install all SQANTISIM dependencies is via Anaconda. [Here](https://docs.anaconda.com/anaconda/install/) is an explanation of how to install Anaconda. Installation is only necessary once. Please follow the steps below to avoid errors during installation.
+The recommended way to install all SQANTISIM dependencies is via Anaconda. [Here](https://docs.anaconda.com/anaconda/install/) is an explanation of how to install Anaconda. Please follow the steps below to avoid errors during installation.
 
 #### 1. Install and update Anaconda
 
@@ -73,7 +75,7 @@ source activate SQANTISIM.env
 
 #### 3. Install cDNA_Cupcake
 
-SQANTISIM makes use of cDNA_Cupcake, which cannot be automatically installed with Anaconda. If you don't have [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake) installed, first activate the SQANTISIM environment and then follow the following commands:
+SQANTISIM makes use of cDNA_Cupcake, which cannot be automatically installed with Anaconda. If you don't have [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake) installed, first activate the SQANTISIM environment and then execute the following commands:
 
 ```
 (SQANTISIM.env)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
@@ -84,7 +86,7 @@ SQANTISIM makes use of cDNA_Cupcake, which cannot be automatically installed wit
 (SQANTISIM.env)$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
 ```
 
-After this, SQANTISIM is ready to use. To use SQANTISIM, just run the scripts directly; it does not require installation for itself. You can check whether the setting up is complete by:
+After this, SQANTISIM is ready to use. To use SQANTISIM, just run the scripts directly; it does not require installation for itself. You can check whether the setup is complete by:
 
 ```
 (SQANTISIM.env)$ python sqantisim.py
