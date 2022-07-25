@@ -70,7 +70,7 @@ Clone the [GitHub repository](https://github.com/jmestret/SQANTISIM) and create 
 git clone https://github.com/jmestret/SQANTISIM
 cd SQANTISIM
 conda env create -f SQANTISIM.conda_env.yml
-source activate SQANTISIM.env
+conda activate SQANTISIM.env
 ```
 
 #### 3. Install cDNA_Cupcake
