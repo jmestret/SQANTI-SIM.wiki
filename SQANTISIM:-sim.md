@@ -150,7 +150,7 @@ FASTQ or FASTA file of simulated long-reads. The header of the reads looks like 
 >ENST00000379236_PacBio_simulated_read_1229
 ```
 
-The information before the first underscore is the reference transcript name from which the read comes. Then, the platform from which you are simulating is written (_ONT\_simulated\_read_} or _PacBio_simulated_read_) and the total read count of the simulated read, meaning this read was the simulated read number 1230 (the count starts at 0).
+The information before the first underscore is the reference transcript name from which the read comes. Then, the platform from which you are simulating is written (_ONT\_simulated\_read_ or _PacBio_simulated_read_) and the total read count of the simulated read, meaning this read was the simulated read number 1230 (the count starts at 0).
 
 #### {ONT,PacBio}_simulated.read_to_isoform.tsv
 
