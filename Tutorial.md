@@ -1,6 +1,6 @@
 # :construction: UNDER CONSTRUCTION :construction:
 
-## Tutorial: transcriptome reconstruction pipeline performance evaluation with SQANTISIM
+## Tutorial: Evaluation of the performance of a long-read transcriptome reconstruction pipeline using SQANTISIM 
 
 This tutorial goes through the SQANTISIM pipeline **from end to end** covering the following topics:
 
@@ -17,7 +17,7 @@ First we will generate our working directory and activate the SQANTISIM conda en
 ```
 mkdir sqantisim_tutorial
 cd sqantisim_tutorial
-source activate SQANTISIM.env
+conda activate SQANTISIM.env
 ```
 
 After activating the Anaconda environment your prompt should look similar to this:
@@ -31,25 +31,31 @@ The environment has to be always active when using the SQANTISIM scripts. To fin
 ```
 export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence/
 export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
-export PYTHONPATH=$PYTHONPATH:<path_to>/SQANTISIM/
+export PATH="$PATH:<path_to>/SQANTISIM/"
 ```
 
 ### <a name="classif"></a>Step 1. Classify reference transcripts
 
 In order to simulate transcripts based on the SQANTI3 structural categories definitions, we need to classify all the transcripts from the reference in its potential structural category, assuming that the **query transcript cannot match with itself**. We will use the *classif* mode of SQANTISIM, which implements an adapted version of the SQANTI3 structural category classification algorithm.
 
-Please note that the reference annotation must be supplied in GTF format. An example of reference transcriptome and its required format is [GENCODE](https://www.gencodegenes.org/). In this tutorial we will be using a subset of the *Homo sapiens* [Ensembl genome assembly and gene annotation](http://www.ensembl.org/Homo_sapiens/Info/Index). We start by downloading the example dataset of the human chromosome 12 (reference genome size: 130 MB, reference annotation size: 75 MB, PacBio full-length reads size: 429 MB).
+Please note that the reference annotation must be supplied in GTF format. An example of reference transcriptome and its required format is [GENCODE](https://www.gencodegenes.org/). In this tutorial we will be using a subset of the *Homo sapiens* [Ensembl genome assembly and gene annotation](http://www.ensembl.org/Homo_sapiens/Info/Index). We start by downloading the example dataset of the human chromosome 12 (reference genome size: 130 MB, reference annotation size: 1.4 GB, PacBio full-length reads size: 429 MB).
 
 ```
-wget
+wget http://ftp.ensembl.org/pub/release-107/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.12.fa.gz
+gunzip Homo_sapiens.GRCh38.dna.chromosome.12.fa.gz 
+
+wget http://ftp.ensembl.org/pub/release-107/gtf/homo_sapiens/Homo_sapiens.GRCh38.107.chr.gtf.gz
+gunzip Homo_sapiens.GRCh38.107.chr.gtf.gz
+grep "^12" Homo_sapiens.GRCh38.107.chr.gtf > Homo_sapiens.chr12.gtf
+
 tar -xvzf
 ```
 
 In order to classify the reference transcripts in the SQANTI3 structural categories we will run SQANTISIM in *classif* mode.
 
 ```
-python sqantisim.py classif \
-    --gtf Homo_sapiens.GRCh38.chr12.gtf
+sqantisim.py classif \
+    --gtf Homo_sapiens.chr12.gtf
 ```
 
 This will generate and index file called **sqantisim_index.tsv** with all the transcripts of the reference annotation classified in its potential structural category. In the terminal a summary table with the number of transcripts classified in each structural category will be printed.
@@ -60,15 +66,15 @@ S Q A N T I S I M 📊
 
 Classification summary Table 🔎
 _______________________________________________________________________________
-| full-splice_match: 320
-| incomplete-splice_match: 2548
-| novel_in_catalog: 4262
-| novel_not_in_catalog: 4503
-| fusion: 120
-| antisense: 404
+| full-splice_match: 255
+| incomplete-splice_match: 2566
+| novel_in_catalog: 4385
+| novel_not_in_catalog: 4552
+| fusion: 121
+| antisense: 407
 | genic_intron: 3
-| genic: 86
-| intergenic: 1285
+| genic: 92
+| intergenic: 1290
 ```
 
 ### <a name="design"></a>Step 2. Design experiment for simulation
@@ -81,81 +87,48 @@ SQANTISIM implements 3 different modes to assign this expression values to the t
 - *custom*: With this mode you are able to give different expression values to novel and known transcripts playing with the parameters of two different negative binomial distributions.
 - *sample*: With this mode, a real sample is mapped with minimap2 to the transcriptome and a expression distribution is generated from the raw counts. In this mode you are able to simulate the same or different expression between novel and known transcripts, and also to reproduce the isoform complexity profile (number of different expressed isoforms per gene).
 
-We will simulate in *sample* mode using a subset of a sample of long read RNA-seq of *Homo sapiens* WTC11 sequenced by Pacific Biosciences Sequel II. This sample was taken from the datasets published at the ENCODE by the LRGASP. We will simulate 1500 known transcripts and 1500 novel transcripts from the three main structural categories of SQANTI3: 500 incomplete splice_match, 500 novel in catalog and 500 novel not in catalog. We will also simulate the isoform complexity distribution and different expression values for novel and known transcripts.
+We will simulate in *custom* using two NB distributions for the expression levels of known (n = 10, p = 0.5) and novel (n = 5, p = 0.5) transcripts. A total of 1800 known transcripts and 1200 novel transcripts from the three main structural categories of SQANTI3 will be simulated: 400 incomplete splice_match, 400 novel in catalog and 400 novel not in catalog.
 
 ```
-python sqantisim.py design sample \
+sqantisim.py design custom \
     -i sqantisim_index.tsv \
-    --gtf Homo_sapiens.GRCh38.chr12.gtf \
-    --genome Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
-    --pb_reads IsoSeq3_example_reads.fastq \
+    --gtf Homo_sapiens.chr12.gtf \
+    --genome Homo_sapiens.GRCh38.dna.chromosome.12.fa \
     --trans_number 3000 \
-    --ISM 500 --NIC 500 --NNC 500 \
-    --iso_complex \
-    --diff_exp \
+    --ISM 400 --NIC 400 --NNC 400 \
+    --nbn_known 10 --nbn_novel 5 \
     --seed 1234
 ```
 
-We will have generated our modified reference annotation (**sqantisim_modified.gtf**) and added the new columns to the index file.
+We will have generated our modified reference annotation (**sqantisim_modified.gtf**) and added the new columns to the index file regarding the expression levels.
 
 ### <a name="sim"></a>Step 3. Simulate reads
 
-We start by choosing from which sequencing platform we want to simulate our long-reads. As we learned from a PacBio sample in the previous step, we are going to simulate PacBio reads. We will also simulate Illumina reads so our transcript identification pipeline can make use of this data to reconstruct the transcript models. As we want to simulate the same number of reads that we requested in the previous step, we want indicate it again this time.
+We start by choosing from which sequencing platform we want to simulate our long-reads. We are going to simulate PacBio reads and Illumina reads so our transcript identification pipeline can make use of this data to reconstruct the transcript models. In order not to make the simulation too long, we simulate an small sample of 20000 PacBio reads and 1000000 Illumina reads.
 
 ```
-python sqantisim.py sim \
+sqantisim.py sim \
     -i sqantisim_index.tsv \
-    --gtf Homo_sapiens.GRCh38.chr12.gtf \
-    --genome Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
-    --pb --seed 1234
+    --gtf Homo_sapiens.chr12.gtf \
+    --genome Homo_sapiens.GRCh38.dna.chromosome.12.fa \
+    --pb --illumina \
+    --long_count 20000 --short_count 1000000 \
+    --seed 1234
 ```
 
 ### <a name="recons"></a>Step 4. Run a transcriptome reconstruction pipeline
 
-This step is independent from the SQANTISIM pipeline itself. You can continue the tutorial using the provided example dataset and skip this step.
+This step is independent from the SQANTISIM pipeline itself. You can run your favorite transcriptome reconstruction pipeline and skip this step. **IMPORTANT**: Remember to provide the modified reference annotation and the simulated reads to your transcriptome reconstruction pipeline.
 
-In order to run our transcriptome reconstruction pipeline, we have to ensure that we are using the simulated reads as input and the **modified reference annotation** as reference, so the knowledge of the pipeline is biased. For this tutorial we are going to run the [FLAIR]() pipeline because it will serve as a good example as it uses a reference annotation and short read data to identify transcripts. In case you don't want to install and run FLAIR or any other transcript identification pipeline you can skip this step and follow the tutorial with the supplied example data set.
+In order to run our transcriptome reconstruction pipeline, we have to ensure that we are using the simulated reads as input and the **modified reference annotation** as reference. Since the FLAIR pipeline can employ short-read data and a reference annotation to identify transcripts, it will be a good example in this tutorial.
 
-To install FLAIR refer to its [GitHub](https://github.com/BrooksLabUCSC/flair). As we are going to provide short read data, FLAIR needs a file with the splice-junction support. We will generate it using STAR.
-
-```
-# Indexing
-STAR \
-    --runMode genomeGenerate \
-    --runThreadN 8 \
-    --genomeDir $genome_dir \
-    --genomeFastaFiles $genome_fasta
-
-# Mapping
-STAR \ 
-    --runThreadN 8 \
-    --genomeDir $genome_dir \
-    --readFilesIn $r1 $r2 \
-    --outFileNamePrefix $out \
-    --alignSJoverhangMin 8  \
-    --alignSJDBoverhangMin 1 \
-    --outFilterType BySJout \
-    --outSAMunmapped Within \
-    --outFilterMultimapNmax 20 \
-    --outFilterMismatchNoverLmax 0.04 \
-    --outFilterMismatchNmax 999 \
-    --alignIntronMin 20 \
-    --alignIntronMax 1000000 \
-    --alignMatesGapMax 1000000 \
-    --sjdbScore 1 \
-    --genomeLoad NoSharedMemory \
-    --outSAMtype BAM SortedByCoordinate \
-    --twopassMode Basic
-```
-
- We will generate the long-read defined transcriptome with FLAIR in `123` mode using the `--check-splice` option and the other parameters as default.
+To install FLAIR refer to its [GitHub](https://github.com/BrooksLabUCSC/flair) or run `pip install flair-brookslab`. In this example we will run FLAIR using only long-read data. We will generate the long-read-defined transcriptome with FLAIR in `123` mode using the `--check-splice` option and the other parameters as default.
 
 ```
-python flair.py 123 \
+flair 123 \
     -r PacBio_simulated.fasta \
-    -g Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
+    -g Homo_sapiens.GRCh38.dna.chromosome.12.fa \
     -f sqantisim_modified.gtf \
-    --shortread illumina_SJ.out.tab \
     -o longread_transcriptome \
     --tempdir temp_flair \
     --check_splice
@@ -163,21 +136,14 @@ python flair.py 123 \
 
 ### <a name="eval"></a>Step 5. Evaluate identification and discovery performance
 
-Finally, we will generate the report with the evaluation metrics of the performance of the pipeline. As we used short read data to reconstruct our transcriptome, we can provide this data to SQANTISIM to generate some plots regarding how it was simulated and used. In order to use short read data, we must input a file of file names separated by space with the paths to the short read FASTQ files.
+Finally, we will generate the report with the evaluation metrics of the performance of the reconstruction algorithm by running SQANTISIM in *eval* mode.
 
 ```
-echo "fastq1 fastq2" > short_reads.fofn
-```
-
-Then we run SQANTIM in *eval* mode.
-
-```
-python sqantisim.py eval \
-    --isoforms longread_transcriptome.gtf \
+sqantisim.py eval \
+    --transcriptome longread_transcriptome.isoforms.gtf \
     --gtf sqantisim_modified.gtf \
-    --genome Homo_sapiens.GRCh38.dna.primary_assembly.chr12.fa \
+    --genome Homo_sapiens.GRCh38.dna.chromosome.12.fa \
     -i sqantisim_index.tsv \
-    --short_reads short_reads.fofn
     -d tutorial_eval \
     --min_support 3
 ```
