@@ -1,5 +1,3 @@
-# :construction: UNDER CONSTRUCTION :construction:
-
 ## Tutorial: Evaluation of the performance of a long-read transcriptome reconstruction pipeline using SQANTISIM 
 
 This tutorial goes through the SQANTISIM pipeline **from end to end** covering the following topics:
@@ -47,8 +45,7 @@ gunzip Homo_sapiens.GRCh38.dna.chromosome.12.fa.gz
 wget http://ftp.ensembl.org/pub/release-107/gtf/homo_sapiens/Homo_sapiens.GRCh38.107.chr.gtf.gz
 gunzip Homo_sapiens.GRCh38.107.chr.gtf.gz
 grep "^12" Homo_sapiens.GRCh38.107.chr.gtf > Homo_sapiens.chr12.gtf
-
-tar -xvzf
+rm Homo_sapiens.GRCh38.107.chr.gtf
 ```
 
 In order to classify the reference transcripts in the SQANTI3 structural categories we will run SQANTISIM in *classif* mode.
