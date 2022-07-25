@@ -72,9 +72,9 @@ SQANTISIM *sim* mode usage:
 
 ```
 sqantisim.py sim [-h] --gtf GTF --genome GENOME -i TRANS_INDEX
-                         [--read_type READ_TYPE] [-d DIR] [-k CORES]
-                         (--pb | --ont) [--illumina] [--long_count LONG_COUNT]
-                         [--short_count SHORT_COUNT] [-s SEED]
+                        [--read_type READ_TYPE] [-d DIR] [-k CORES]
+                        (--pb | --ont) [--illumina] [--long_count LONG_COUNT]
+                        [--short_count SHORT_COUNT] [-s SEED]
 ```
 
 With the `--help` option you can display a complete description of the arguments:
@@ -84,13 +84,13 @@ sqantisim.py sim parse options
 
 optional arguments:
   -h, --help            show this help message and exit
-  --gtf GTF             Reference annotation in GTF format
+  --gtf GTF             Reduced reference annotation in GTF format
   --genome GENOME       Reference genome FASTA
   -i TRANS_INDEX, --trans_index TRANS_INDEX
                         File with transcript information generated with
-                        SQANTISIM
+                        SQANTISIM (*_index.tsv)
   --read_type READ_TYPE
-                        Read type for NanoSim simulation
+                        Read type for NanoSim simulation (if --ont)
   -d DIR, --dir DIR     Directory for output files (default: .)
   -k CORES, --cores CORES
                         Number of cores to run in parallel
@@ -99,7 +99,7 @@ optional arguments:
   --ont                 If used the program will simulate ONT reads with
                         NanoSim
   --illumina            If used the program will simulate Illumina reads with
-                        RSEM
+                        Polyester
   --long_count LONG_COUNT
                         Number of long reads to simulate (if not given it will
                         use the counts of the given expression file)
@@ -175,7 +175,7 @@ This is the main index file with the structural annotation of the reference tran
 10. **acceptors**: Start of the junction (if - strand, it will be the end of the junction). Values are 1-based.
 11. **TSS_genomic_coord**: Start site of the transcript. Values are 1-based.
 12. **TTS_genomic_coord**: Termination site of the transcript. Values are 1-based.
-13. **length**: Length of the transcript
+13. **length**: Length of the transcript.
 14. **sim_type**: If the transcript is present in the modified reference annotation (*known*) or not (*novel*).
 15. **requested_counts**: The requested reads to simulate in the *sim* step.
 16. **requested_tpm**: The requested TPM value to simulate in the *sim* step.
