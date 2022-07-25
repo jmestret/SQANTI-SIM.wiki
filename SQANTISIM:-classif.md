@@ -36,7 +36,7 @@ optional arguments:
   -h, --help            show this help message and exit
   --gtf GTF             Reference annotation in GTF format
   -o OUTPUT, --output OUTPUT
-                        Prefix for the output file
+                        Prefix for output file
   -d DIR, --dir DIR     Directory for output files (default: .)
   -k CORES, --cores CORES
                         Number of cores to run in parallel
@@ -80,4 +80,4 @@ This is the main index file with the structural annotation of the reference tran
 10. **acceptors**: Start of the junction (if - strand, it will be the end of the junction). Values are 1-based.
 11. **TSS_genomic_coord**: Start site of the transcript. Values are 1-based.
 12. **TTS_genomic_coord**: Termination site of the transcript. Values are 1-based.
-13. **length**: Length of the transcript
+13. **length**: Length of the transcript.
