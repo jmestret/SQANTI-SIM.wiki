@@ -50,7 +50,7 @@ isoseqsim \
     --seed randomizer_seed
 ```
 
-Finally, to simulate Illumina RNA-seq reads, we use the Polyester simulator. It is run using the default options, generating paired-end read of 100 nucleotides length. The error model is uniformly distributed at an error rate of 0.5%. The parameters with which Polyester is run inside SQANTISIM are:
+Finally, to simulate Illumina RNA-seq reads, we use the Polyester simulator. It is run using the default options, generating paired-end reads of 100 nucleotides length. The error model is uniformly distributed at an error rate of 0.5%. The parameters with which Polyester is run inside SQANTISIM are:
 
 ```
 simulate_experiment_countmat(
@@ -62,7 +62,7 @@ simulate_experiment_countmat(
     seed = randomizer_seed)
 ```
 
-The output of this tool is the index file with the number of reads simulated for each transcript and the FASTA or FASTQ files with the simulated reads. It also generates a file assigning the simulated read id to the reference transcript it comes from.
+The output of this tool is the index file with the number of simulated reads for each transcript and the FASTA or FASTQ files with the simulated reads. It also generates a file assigning the simulated read id to the reference transcript it comes from.
 
 **IMPORTANT**. After this step and before running SQANTISIM *eval* you should use your transcript reconstruction pipeline to generate the transcriptome in GTF format. You must input your pipeline the simulated reads generated in this step and the modified reference annotation generated in the *design* step.
 
@@ -128,7 +128,7 @@ These are the minimum parameters you will need to run `sqantisim.py classif`:
 - **Transcript index** file (`-i`): This file is the *prefix_index.tsv* file generated in the previous *design* step. New columns and information will be added to this file, so you should track it and use the most updated version of this file in the next steps of the SQANTISIM pipeline.
 - **Reference annotation** in GTF format (`--gtf`): This file must be the same as the one used in the *classif* and *design* steps, so the transcript names and references match properly. An example of a reference transcriptome and its required format is [GENCODE](https://www.gencodegenes.org/).
 - **Reference genome** in FASTA format (`--genome`): This is the reference genome in FASTA format.
-- **Long-read sequencing platform** (`--pb/--ont`): Decide whether to simulate PacBio reads using the IsoSeqSim simulator or ONT reads with the NanoSim simulator. You can choose how many reads simulate with `--long_count`; if not used, it will use the values from the "requested_counts" column from the index file. If `--long_count` is used, the value of total simulate reads will not be exact; the number of total reads is used to multiply the requested TPM to decide how many reads simulate for each different transcript.
+- **Long-read sequencing platform** (`--pb/--ont`): Decide whether to simulate PacBio reads using the IsoSeqSim simulator or ONT reads with the NanoSim simulator. You can choose how many reads simulate with `--long_count`; if not used, it will use the values from the "requested_counts" column from the index file. The number of total reads to simulate will be multiplied by the requested TPM to decide how many reads simulate from each transcript.
 
 ### Optional input
 
@@ -150,7 +150,7 @@ FASTQ or FASTA file of simulated long-reads. The header of the reads looks like 
 >ENST00000379236_PacBio_simulated_read_1229
 ```
 
-The information before the first `_` in the reference transcript name from which the read comes. It is written the platform from which you are simulating (`ONT_simulated_read` or `PacBio_simulated_read`) and the total read count of simulated read, meaning this read was the simulated read number `1230` (the count starts in 0).
+The information before the first underscore is the reference transcript name from which the read comes. Then, the platform from which you are simulating is written (_ONT\_simulated\_read_} or _PacBio_simulated_read_) and the total read count of the simulated read, meaning this read was the simulated read number 1230 (the count starts at 0).
 
 #### {ONT,PacBio}_simulated.read_to_isoform.tsv
 
@@ -163,7 +163,6 @@ Fasta file of simulated Illumina RNA-seq reads. The header format is the same as
 #### prefix_index.tsv
 
 This is the main index file with the structural annotation of the reference transcripts. This file will be requested and modified in each other SQANTISIM mode. It must be parsed using `-i/--trans_index`. After running the SQANTISIM *classif* mode, this file will contain the potential structural category of each transcript. The columns of the *prefix_index.tsv* file are described below:
-
 1. **transcript_id**: The transcript id of the query transcript taken from the reference annotation.
 2. **gene_id**: The reference gene where this transcript comes from.
 3. **structural_category**: The potential structural category in which this transcript could be classified if simulated as a novel.
@@ -176,11 +175,12 @@ This is the main index file with the structural annotation of the reference tran
 10. **acceptors**: Start of the junction (if - strand, it will be the end of the junction). Values are 1-based.
 11. **TSS_genomic_coord**: Start site of the transcript. Values are 1-based.
 12. **TTS_genomic_coord**: Termination site of the transcript. Values are 1-based.
-13. **sim_type**: If the transcript is present in the modified reference annotation (*known*) or not (*novel*).
-14. **requested_counts**: The requested reads to simulate in the *sim* step.
-15. **requested_tpm**: The requested TPM value to simulate in the *sim* step.
-16. **sim_counts**: The number of simulated long-reads.
-17. **illumina_counts**: The number of simulated short-reads.
+13. **length**: Length of the transcript
+14. **sim_type**: If the transcript is present in the modified reference annotation (*known*) or not (*novel*).
+15. **requested_counts**: The requested reads to simulate in the *sim* step.
+16. **requested_tpm**: The requested TPM value to simulate in the *sim* step.
+17. **sim_counts**: The number of simulated long-reads.
+18. **illumina_counts**: The number of simulated short-reads.
 
 #### Other output generated by default by the simulators
 
