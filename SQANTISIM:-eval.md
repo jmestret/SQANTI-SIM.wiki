@@ -131,4 +131,4 @@ Tab-separated file with a table containing the performance metrics computed by S
 
 #### SQANTI3 output files
 
-This is a directory with all the SQANTI3 output. A detailed explanation of its output can be found in the [SQANTI3 wiki](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
+This is a directory with all the SQANTI3 output (`/sqanti3/`). A detailed explanation of its output can be found in the [SQANTI3 wiki](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
