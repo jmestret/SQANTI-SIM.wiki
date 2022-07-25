@@ -58,38 +58,37 @@ subcommands:
 ```
 (SQANTISIM.env)$ python sqantisim.py design equal --help
 
-usage: sqantisim.py design equal [-h] -i TRANS_INDEX --gtf GTF
-                                       [-o OUTPUT] [-d DIR] [-nt TRANS_NUMBER]
-                                       [--read_count READ_COUNT] [--ISM ISM]
-                                       [--NIC NIC] [--NNC NNC]
-                                       [--Fusion FUSION]
-                                       [--Antisense ANTISENSE] [--GG GG]
-                                       [--GI GI] [--Intergenic INTERGENIC]
-                                       [-k CORES] [-s SEED]
+usage: sqantisim.py design equal [-h] -i TRANS_INDEX --gtf GTF [-o OUTPUT]
+                                 [-d DIR] [-nt TRANS_NUMBER]
+                                 [--read_count READ_COUNT] [--ISM ISM]
+                                 [--NIC NIC] [--NNC NNC] [--Fusion FUSION]
+                                 [--Antisense ANTISENSE] [--GG GG] [--GI GI]
+                                 [--Intergenic INTERGENIC] [-k CORES]
+                                 [-s SEED]
 
 optional arguments:
   -h, --help            show this help message and exit
   -i TRANS_INDEX, --trans_index TRANS_INDEX
                         File with transcript information generated with
-                        SQANTISIM
-  --gtf GTF             Reference annotation in GTF format
+                        SQANTISIM (*_index.tsv)
+  --gtf GTF             tComplete reference annotation in GTF format
   -o OUTPUT, --output OUTPUT
                         Prefix for output files
   -d DIR, --dir DIR     Directory for output files (default: .)
   -nt TRANS_NUMBER, --trans_number TRANS_NUMBER
-                        Number of different transcripts to simulate
+                        Total number of transcripts to simulate
   --read_count READ_COUNT
                         Number of reads to simulate
-  --ISM ISM             Number of incomplete-splice-matches to delete
-  --NIC NIC             Number of novel-in-catalog to delete
-  --NNC NNC             Number of novel-not-in-catalog to delete
-  --Fusion FUSION       Number of Fusion to delete
+  --ISM ISM             Number of incomplete-splice-matches to simulate
+  --NIC NIC             Number of novel-in-catalog to simulate
+  --NNC NNC             Number of novel-not-in-catalog to simulate
+  --Fusion FUSION       Number of Fusion to simulate
   --Antisense ANTISENSE
-                        Number of Antisense to delete
-  --GG GG               Number of Genic-genomic to delete
-  --GI GI               Number of Genic-intron to delete
+                        Number of Antisense to simulate
+  --GG GG               Number of Genic-genomic to simulate
+  --GI GI               Number of Genic-intron to simulate
   --Intergenic INTERGENIC
-                        Number of Intergenic to delete
+                        Number of Intergenic to simulate
   -k CORES, --cores CORES
                         Number of cores to run in parallel
   -s SEED, --seed SEED  Randomizer seed
@@ -109,30 +108,28 @@ Running the *equal* mode with the minimum input will look as follows:
 ```
 (SQANTISIM.env)$ python sqantisim.py design custom --help
 
-usage: sqantisim.py design custom [-h] -i TRANS_INDEX --gtf GTF
-                                        [-o OUTPUT] [-d DIR]
-                                        [-nt TRANS_NUMBER]
-                                        [--nbn_known NBN_KNOWN]
-                                        [--nbp_known NBP_KNOWN]
-                                        [--nbn_novel NBN_NOVEL]
-                                        [--nbp_novel NBP_NOVEL] [--ISM ISM]
-                                        [--NIC NIC] [--NNC NNC]
-                                        [--Fusion FUSION]
-                                        [--Antisense ANTISENSE] [--GG GG]
-                                        [--GI GI] [--Intergenic INTERGENIC]
-                                        [-k CORES] [-s SEED]
+usage: sqantisim.py design custom [-h] -i TRANS_INDEX --gtf GTF [-o OUTPUT]
+                                  [-d DIR] [-nt TRANS_NUMBER]
+                                  [--nbn_known NBN_KNOWN]
+                                  [--nbp_known NBP_KNOWN]
+                                  [--nbn_novel NBN_NOVEL]
+                                  [--nbp_novel NBP_NOVEL] [--ISM ISM]
+                                  [--NIC NIC] [--NNC NNC] [--Fusion FUSION]
+                                  [--Antisense ANTISENSE] [--GG GG] [--GI GI]
+                                  [--Intergenic INTERGENIC] [-k CORES]
+                                  [-s SEED]
 
 optional arguments:
   -h, --help            show this help message and exit
   -i TRANS_INDEX, --trans_index TRANS_INDEX
                         File with transcript information generated with
-                        SQANTISIM
-  --gtf GTF             Reference annotation in GTF format
+                        SQANTISIM (*_index.tsv)
+  --gtf GTF             tComplete reference annotation in GTF format
   -o OUTPUT, --output OUTPUT
                         Prefix for output files
   -d DIR, --dir DIR     Directory for output files (default: .)
   -nt TRANS_NUMBER, --trans_number TRANS_NUMBER
-                        Number of different transcripts to simulate
+                        Total number of transcripts to simulate
   --nbn_known NBN_KNOWN
                         Average read count per known transcript to simulate
                         (i.e., the parameter 'n' of the Negative Binomial
@@ -147,16 +144,16 @@ optional arguments:
   --nbp_novel NBP_NOVEL
                         The parameter 'p' of the Negative Binomial
                         distribution for novel transcripts
-  --ISM ISM             Number of incomplete-splice-matches to delete
-  --NIC NIC             Number of novel-in-catalog to delete
-  --NNC NNC             Number of novel-not-in-catalog to delete
-  --Fusion FUSION       Number of Fusion to delete
+  --ISM ISM             Number of incomplete-splice-matches to simulate
+  --NIC NIC             Number of novel-in-catalog to simulate
+  --NNC NNC             Number of novel-not-in-catalog to simulate
+  --Fusion FUSION       Number of Fusion to simulate
   --Antisense ANTISENSE
-                        Number of Antisense to delete
-  --GG GG               Number of Genic-genomic to delete
-  --GI GI               Number of Genic-intron to delete
+                        Number of Antisense to simulate
+  --GG GG               Number of Genic-genomic to simulate
+  --GI GI               Number of Genic-intron to simulate
   --Intergenic INTERGENIC
-                        Number of Intergenic to delete
+                        Number of Intergenic to simulate
   -k CORES, --cores CORES
                         Number of cores to run in parallel
   -s SEED, --seed SEED  Randomizer seed
@@ -177,48 +174,53 @@ Running the *custom* mode with the minimum input will look as follows:
 ```
 (SQANTISIM.env)$ python sqantisim.py design sample --help
 
-usage: sqantisim.py design sample [-h] -i TRANS_INDEX --gtf GTF
-                                        [-o OUTPUT] [-d DIR]
-                                        [-nt TRANS_NUMBER] --genome GENOME
-                                        [--pb_reads PB_READS | --ont_reads ONT_READS]
-                                        [--diff_exp] [--low_prob LOW_PROB]
-                                        [--high_prob HIGH_PROB] [--ISM ISM]
-                                        [--NIC NIC] [--NNC NNC]
-                                        [--Fusion FUSION]
-                                        [--Antisense ANTISENSE] [--GG GG]
-                                        [--GI GI] [--Intergenic INTERGENIC]
-                                        [-k CORES] [-s SEED]
+usage: sqantisim.py design sample [-h] -i TRANS_INDEX --gtf GTF [-o OUTPUT]
+                                  [-d DIR] [-nt TRANS_NUMBER] --genome GENOME
+                                  [--pb_reads PB_READS | --ont_reads ONT_READS | --mapped_reads MAPPED_READS]
+                                  [--iso_complex] [--diff_exp]
+                                  [--low_prob LOW_PROB]
+                                  [--high_prob HIGH_PROB] [--ISM ISM]
+                                  [--NIC NIC] [--NNC NNC] [--Fusion FUSION]
+                                  [--Antisense ANTISENSE] [--GG GG] [--GI GI]
+                                  [--Intergenic INTERGENIC] [-k CORES]
+                                  [-s SEED]
 
 optional arguments:
   -h, --help            show this help message and exit
   -i TRANS_INDEX, --trans_index TRANS_INDEX
                         File with transcript information generated with
-                        SQANTISIM
-  --gtf GTF             Reference annotation in GTF format
+                        SQANTISIM (*_index.tsv)
+  --gtf GTF             Complete reference annotation in GTF format
   -o OUTPUT, --output OUTPUT
                         Prefix for output files
   -d DIR, --dir DIR     Directory for output files (default: .)
   -nt TRANS_NUMBER, --trans_number TRANS_NUMBER
-                        Number of different transcripts to simulate
+                        Total number of transcripts to simulate
   --genome GENOME       Reference genome FASTA
-  --pb_reads PB_READS   Input PacBio reads for quantification
+  --pb_reads PB_READS   Input PacBio reads for characterization in FASTA or
+                        FASTQ format
   --ont_reads ONT_READS
-                        Input ONT reads for quantification
+                        Input ONT reads for characterization in FASTA or FASTQ
+                        format
+  --mapped_reads MAPPED_READS
+                        Aligned reads in SAM format
+  --iso_complex         If used the program will simulate the expressed
+                        isoform complexity (number of isoforms per gene)
   --diff_exp            If used the program will simulate different expression
                         values for novel and known transcripts
   --low_prob LOW_PROB   Low value of prob vector (if --diff_exp)
   --high_prob HIGH_PROB
                         High value of prob vector (if --diff_exp)
-  --ISM ISM             Number of incomplete-splice-matches to delete
-  --NIC NIC             Number of novel-in-catalog to delete
-  --NNC NNC             Number of novel-not-in-catalog to delete
-  --Fusion FUSION       Number of Fusion to delete
+  --ISM ISM             Number of incomplete-splice-matches to simulate
+  --NIC NIC             Number of novel-in-catalog to simulate
+  --NNC NNC             Number of novel-not-in-catalog to simulate
+  --Fusion FUSION       Number of Fusion to simulate
   --Antisense ANTISENSE
-                        Number of Antisense to delete
-  --GG GG               Number of Genic-genomic to delete
-  --GI GI               Number of Genic-intron to delete
+                        Number of Antisense to simulate
+  --GG GG               Number of Genic-genomic to simulate
+  --GI GI               Number of Genic-intron to simulate
   --Intergenic INTERGENIC
-                        Number of Intergenic to delete
+                        Number of Intergenic to simulate
   -k CORES, --cores CORES
                         Number of cores to run in parallel
   -s SEED, --seed SEED  Randomizer seed
@@ -280,7 +282,7 @@ This is the main index file with the structural annotation of the reference tran
 10. **acceptors**: Start of the junction (if - strand, it will be the end of the junction). Values are 1-based.
 11. **TSS_genomic_coord**: Start site of the transcript. Values are 1-based.
 12. **TTS_genomic_coord**: Termination site of the transcript. Values are 1-based.
-13. **length**: Length of the transcript
+13. **length**: Length of the transcript.
 14. **sim_type**: If the transcript is present in the modified reference annotation (*known*) or not (*novel*).
 15. **requested_counts**: The requested reads to simulate in the *sim* step.
 16. **requested_tpm**: The requested TPM value to simulate in the *sim* step.
