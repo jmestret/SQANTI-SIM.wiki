@@ -90,8 +90,9 @@ In this mode, you have three sub-modes that share some common arguments but have
 | --genome | T | str | Reference genome FASTA | |
 | -o/--output | F | str | Prefix for output index file | sqantisim |
 | -d/--dir | F | str | Directory for output files | . |
-| --short_reads | F | str | File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from Short-Read RNA-Seq | None |
-| --short_reads | F | str | File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from Short-Read RNA-Seq | None |
+| -e/--expression | F | str | Expression of transcript models (file without header with two columns tab-separated: first with id and second with quantified number of reads, no header) | None |
+| -c/--coverage | F | str | Junction coverage files (provide a single file, comma-delmited filenames, or a file pattern, ex: "mydir/*.junctions") | None |
+| --SR_bam | F | str | Directory or fofn file with the sorted bam files of Short Reads RNA-Seq mapped against the genome | None |
 | --short_reads | F | str | File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from Short-Read RNA-Seq | None |
 | --CAGE_peak | F | str | CAGE Peak file in BED format (example FANTOM5) | None |
 | --fasta | F | | Use when running SQANTISIM by using as input a FASTA/FASTQ with the sequences of isoforms | |
