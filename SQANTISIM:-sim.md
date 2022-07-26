@@ -72,7 +72,7 @@ SQANTISIM *sim* mode usage:
 
 ```
 sqantisim.py sim [-h] --gtf GTF --genome GENOME -i TRANS_INDEX
-                        [--read_type READ_TYPE] [-d DIR] [-k CORES]
+                        [--read_type {cDNA,dRNA}] [-d DIR] [-k CORES]
                         (--pb | --ont) [--illumina] [--long_count LONG_COUNT]
                         [--short_count SHORT_COUNT] [-s SEED]
 ```
@@ -84,12 +84,12 @@ sqantisim.py sim parse options
 
 optional arguments:
   -h, --help            show this help message and exit
-  --gtf GTF             Reduced reference annotation in GTF format
+  --gtf GTF             Complete reference annotation in GTF format
   --genome GENOME       Reference genome FASTA
   -i TRANS_INDEX, --trans_index TRANS_INDEX
                         File with transcript information generated with
                         SQANTISIM (*_index.tsv)
-  --read_type READ_TYPE
+  --read_type {cDNA,dRNA}
                         Read type for NanoSim simulation (if --ont)
   -d DIR, --dir DIR     Directory for output files (default: .)
   -k CORES, --cores CORES
@@ -102,10 +102,11 @@ optional arguments:
                         Polyester
   --long_count LONG_COUNT
                         Number of long reads to simulate (if not given it will
-                        use the counts of the given expression file)
+                        use the requested_counts from the --trans_index file)
   --short_count SHORT_COUNT
                         Number of short reads to simulate (if not given it
-                        will use the counts of the given expression file)
+                        will use the requested_counts from the --trans_index
+                        file)
   -s SEED, --seed SEED  Randomizer seed
 ```
 
