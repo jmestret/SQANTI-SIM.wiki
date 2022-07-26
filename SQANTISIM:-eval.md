@@ -33,15 +33,15 @@ sqantisim.py eval parse options
 optional arguments:
   -h, --help            show this help message and exit
   --transcriptome TRANSCRIPTOME
-                        Long-read trancriptome reconstructed with your
+                        Long-read-defined trancriptome reconstructed with your
                         pipeline in GTF, FASTA or FASTQ format
-  --gtf GTF             Complete reference annotation in GTF format
+  --gtf GTF             \Reduced reference annotation in GTF format
   --genome GENOME       Reference genome FASTA
   -i TRANS_INDEX, --trans_index TRANS_INDEX
                         File with transcript information generated with
-                        SQANTISIM
+                        SQANTISIM (*_index.tsv)
   -e EXPRESSION, --expression EXPRESSION
-                        Expression of transcript models (file wihtout header
+                        Expression of transcript models (file without header
                         with two columns tab-separated: first with id and
                         second with quantified number of reads, no header)
   -o OUTPUT, --output OUTPUT
@@ -50,7 +50,7 @@ optional arguments:
   -c COVERAGE, --coverage COVERAGE
                         Junction coverage files (provide a single file, comma-
                         delmited filenames, or a file pattern, ex:
-                        "mydir/*.junctions").
+                        "mydir/*.junctions")
   --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of
                         Short Reads RNA-Seq mapped against the genome
   --short_reads SHORT_READS
@@ -60,8 +60,8 @@ optional arguments:
                         Kallisto (just for pair-end data) and STAR,
                         respectively, will be run to calculate them.
   --CAGE_peak CAGE_PEAK
-                        FANTOM5 Cage Peak (BED format, optional)
-  --fasta               Use when running SQANTI by using as input a
+                        CAGE Peak file in BED format (example FANTOM5)
+  --fasta               Use when running SQANTISIM by using as input a
                         FASTA/FASTQ with the sequences of isoforms
   --aligner_choice {minimap2,deSALT,gmap,uLTRA}
                         If --fasta used, choose the aligner to map your
