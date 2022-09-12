@@ -19,7 +19,7 @@ Following the selection of novel and known transcripts to simulate, expression v
 
 - **sample**: Finally, expression values can be obtained using a real expression distribution learned from an existent lrRNA-seq sample (FASTA or FASTQ format). A raw counts distribution of the mapped reads is generated after the reads have been aligned to the transcriptome using Minimap2 ignoring secondary and supplementary alignments. A random expression value from the original distribution is assigned to each target transcript using this bootstrapping methodology. However, the `--diff_exp` parameter from the _sample_ approach allows the simulation of different expression values for novel and known transcripts by generating an inverted vector of probabilities to assign lower expression values to novel transcripts and higher to known ones. You can customize this probability vector by selecting the start (`--low_prob`) and end (`--high_prob`) probabilities of the range. Additionally, SQANTI-SIM can capture the distribution of the number of isoforms of a gene that are expressed (`--iso_complex`).
 
-![design_modes](https://github.com/jmestret/SQANTI-SIM/blob/main/docs/design_modes.png)
+![design_modes](https://github.com/jmestret/SQANTI-SIM/blob/main/docs/design_modes.svg)
 
 SQANTI-SIM _design_ outputs a reduced reference annotation in GTF format and the index file with new columns indicating whether the read is novel or known, as well as the requested expression values for each transcript. **IMPORTANT**: The modified reference annotation must be used as reference by your transcript identification pipeline.
 
