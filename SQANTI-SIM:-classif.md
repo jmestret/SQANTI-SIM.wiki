@@ -9,7 +9,7 @@
 
 The first step of the SQANTI-SIM simulation workflow is to classify all transcripts from the reference annotation into their potential SQANTI3 structural category. `sqanti-sim.py classif` screens the input reference transcriptome annotation in GTF format and assigns each transcript the corresponding structural category when not compared with itself as if it was a **novel** not annotated transcript.
 
-![classif_example](https://github.com/jmestret/SQANTI-SIM/blob/main/docs/classif_example.svg)
+![classif_example](https://github.com/jmestret/SQANTI-SIM/blob/main/docs/classif_example.png)
 
 Reference transcripts are categorized using the same classification algorithm as SQANTI3, resulting in a **consistent transcript structural classification** across SQANTI3-based tools and isoform structural category definitions in the long-reads field. The classification algorithm is mainly based on the structural annotation of transcripts splice sites, TSS and TTS. Unlike SQANTI3, there is not a minimum reference transcript length in SQANTI-SIM, allowing short annotated transcripts to serve as a potentially associated reference to other query transcripts.
 
