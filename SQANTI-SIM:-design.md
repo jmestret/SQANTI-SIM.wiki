@@ -268,7 +268,7 @@ This file contains the reference annotation in GTF format without those transcri
 
 #### prefix_index.tsv
 
-This is the main index file with the structural annotation of the reference transcripts. This file will be requested and modified in each other SQANTISIM mode. It must be parsed using `-i/--trans_index`. After running the SQANTISIM *design* mode, this file will contain three extra columns indicating whether the read is novel or known, as well as the requested expression values for each transcript. The columns of the *prefix_index.tsv* file are described below:
+This is the main index file with the structural annotation of the reference transcripts. This file will be requested and modified in each other SQANTI-SIM mode. It must be parsed using `-i/--trans_index`. After running the SQANTI-SIM *design* mode, this file will contain three extra columns indicating whether the read is novel or known, as well as the requested expression values for each transcript. The columns of the *prefix_index.tsv* file are described below:
 
 1. **transcript_id**: The transcript id of the query transcript taken from the reference annotation.
 2. **gene_id**: The reference gene where this transcript comes from.
