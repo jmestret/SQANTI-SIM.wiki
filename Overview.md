@@ -4,7 +4,7 @@
 
 SQANTI-SIM uses NanoSim and IsoSeqSim to simulate PacBio cDNA reads and Nanopore cDNA and dRNA reads, and implements a strategy to simulate novel transcripts based on SQANTI structural categories. To simulate reliable novel transcripts, SQANTI-SIM screens the provided reference annotation to find real transcripts, which, when excluded from the reference but detected in a sequencing experiment, would result in transcripts being labeled as novel or incomplete according to the SQANTI3 classification of structural categories. This allows to have a robust ground truth and also to use **orthogonal data** (Short-read RNA-seq data, CAGE Peak data, poly(A) motifs...) that can be used to support the discovery and reconstruction of these simulated "novel" transcripts.
 
-![workflow](https://github.com/jmestret/SQANTI-SIM/blob/main/docs/SQANTI-SIM_workflow.svg)
+![workflow](https://github.com/jmestret/SQANTI-SIM/blob/main/docs/SQANTI-SIM_workflow.png)
 
 SQANTI-SIM's strategy is based on the structural categories of SQANTI3. A detailed explanation of the SQANTI3 structural categories can be found in the [SQANTI3 wiki](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories). Briefly, degraded transcripts with fewer 5'/3' end exons are classified as an *Incomplete Splice Match* (ISM). On the other hand, novel isoforms are mainly classified as *Novel In Catalog* (NIC) or *Novel Not in Catalog* (NNC). NIC isoforms use a new combination of known donor/acceptor sites, while NNC isoforms have at least one donor or acceptor site that is not annotated. With SQANTI-SIM we are also able to simulate all the rest structural categories defined by SQANTI3.
 
