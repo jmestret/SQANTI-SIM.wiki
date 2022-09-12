@@ -10,7 +10,7 @@ This tutorial goes through the SQANTI-SIM pipeline **from end to end** covering 
 
 In this tutorial, we will evaluate the performance of a transcript identification pipeline using the SQANTI-SIM pipeline. We will first classify all transcripts from the reference annotation in its potential SQANTI3 structural category starting from an example dataset. Secondly, we will decide how many novel and known transcripts we want to simulate, and we will simulate them. Then we will run a transcript identification pipeline with our new modified reference annotation and the simulated reads. Finally, we will evaluate its performance and generate the SQANTI-SIM report.
 
-First we will generate our working directory and activate the SQANTI-SIM conda environment. Please refer to [Requirements and installation](https://github.com/jorgemt98/SQANTI-SIM/wiki/Requirements-and-installation) in case you don't have SQANTI-SIM installed yet.
+First we will generate our working directory and activate the SQANTI-SIM conda environment. Please refer to [Requirements and installation](https://github.com/jmestret/SQANTI-SIM/wiki/Requirements-and-installation) in case you don't have SQANTI-SIM installed yet.
 
 ```
 mkdir sqanti-sim_tutorial
