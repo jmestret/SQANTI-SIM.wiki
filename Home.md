@@ -1,13 +1,13 @@
-Welcome to the SQANTISIM wiki!
+Welcome to the SQANTI-SIM wiki!
 
 **Table of Contents**
 
-- [Overview](https://github.com/jmestret/SQANTISIM/wiki/Overview)
-- [Requirements and installation](https://github.com/jmestret/SQANTISIM/wiki/Requirements-and-installation)
-- [Parameters summary](https://github.com/jmestret/SQANTISIM/wiki/Parameters-summary)
-- [Run SQANTISIM](https://github.com/jmestret/SQANTISIM/wiki/Run-SQANTISIM)
-- [SQANTISIM: classif](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-classif)
-- [SQANTISIM: design](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-design)
-- [SQANTISIM: sim](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-sim)
-- [SQANTISIM: eval](https://github.com/jmestret/SQANTISIM/wiki/SQANTISIM:-eval)
-- [Tutorial](https://github.com/jmestret/SQANTISIM/wiki/Tutorial)
+- [Overview](https://github.com/jmestret/SQANTI-SIM/wiki/Overview)
+- [Requirements and installation](https://github.com/jmestret/SQANTI-SIM/wiki/Requirements-and-installation)
+- [Parameters summary](https://github.com/jmestret/SQANTI-SIM/wiki/Parameters-summary)
+- [Run SQANTI-SIM](https://github.com/jmestret/SQANTI-SIM/wiki/Run-SQANTI-SIM)
+- [SQANTI-SIM: classif](https://github.com/jmestret/SQANTI-SIM/wiki/SQANTI-SIM:-classif)
+- [SQANTI-SIM: design](https://github.com/jmestret/SQANTI-SIM/wiki/SQANTI-SIM:-design)
+- [SQANTI-SIM: sim](https://github.com/jmestret/SQANTI-SIM/wiki/SQANTI-SIM:-sim)
+- [SQANTI-SIM: eval](https://github.com/jmestret/SQANTI-SIM/wiki/SQANTI-SIM:-eval)
+- [Tutorial](https://github.com/jmestret/SQANTI-SIM/wiki/Tutorial)
