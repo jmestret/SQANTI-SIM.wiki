@@ -7,11 +7,11 @@
 
 ## <a name="intro"></a>Introduction
 
-`sqantisim.py sim` is a wrapper tool that takes as input the index file with the expression values, the complete reference annotation in GTF format and the reference genome in FASTA format. It will simulate ONT reads ([NanoSim](https://github.com/bcgsc/NanoSim) pipeline), PacBio reads ([IsoSeqSim](https://github.com/yunhaowang/IsoSeqSim) pipeline) and Illumina reads ([Polyester](https://github.com/alyssafrazee/polyester) tool).
+`sqanti-sim.py sim` is a wrapper tool that takes as input the index file with the expression values, the complete reference annotation in GTF format and the reference genome in FASTA format. It will simulate ONT reads ([NanoSim](https://github.com/bcgsc/NanoSim) pipeline), PacBio reads ([IsoSeqSim](https://github.com/yunhaowang/IsoSeqSim) pipeline) and Illumina reads ([Polyester](https://github.com/alyssafrazee/polyester) tool).
 
 In the *sim* step, you can simulate different number of reads by changing the `--long_count` and `--short_count` parameters. If not used, it will use the values of the *requested_counts* from the index file assigned in the *design* step. NanoSim and IsoSeqSim pipelines have been slightly adapted so we can control exactly how many reads are simulated from each transcript and that only aligned reads are simulated.
 
-To simulate ONT transcriptome reads (cDNA / dRNA) we use the NanoSim simulator. It is run using the default NanoSim options, with the basecaller guppy and not modelling intron retention. You can decide with the parameter `--read_type` whether to simulate cDNA or dRNA (default option). The error models used are *human_NA12878_dRNA_Bham1_guppy* and *human_NA12878_cDNA_Bham1_guppy*, taken from the pre-trained models by NanoSim The output reads are given in FASTQ format. The parameters with which NanoSim is run inside SQANTISIM are:
+To simulate ONT transcriptome reads (cDNA / dRNA) we use the NanoSim simulator. It is run using the default NanoSim options, with the basecaller guppy and not modelling intron retention. You can decide with the parameter `--read_type` whether to simulate cDNA or dRNA (default option). The error models used are *human_NA12878_dRNA_Bham1_guppy* and *human_NA12878_cDNA_Bham1_guppy*, taken from the pre-trained models by NanoSim The output reads are given in FASTQ format. The parameters with which NanoSim is run inside SQANTI-SIM are:
 
 ```
 simulator.py transcriptome \
@@ -29,7 +29,7 @@ simulator.py transcriptome \
     --no_model_ir
 ```
 
-To simulate PacBio Full-length reads, we use the IsoSeqSim simulator. It is run in the normal mode with the 5' end and 3' end completeness of PacBio Sequel and the error rates of PacBio Sequel suggested in the IsoSeqSim GitHub (substitution 1.731%, deletion 1.090% and insertion 2.204%). The output reads are given in FASTA format. The parameters with which IsoSeqSim is run inside SQANTISIM are:
+To simulate PacBio Full-length reads, we use the IsoSeqSim simulator. It is run in the normal mode with the 5' end and 3' end completeness of PacBio Sequel and the error rates of PacBio Sequel suggested in the IsoSeqSim GitHub (substitution 1.731%, deletion 1.090% and insertion 2.204%). The output reads are given in FASTA format. The parameters with which IsoSeqSim is run inside SQANTI-SIM are:
 
 ```
 isoseqsim \
@@ -50,7 +50,7 @@ isoseqsim \
     --seed randomizer_seed
 ```
 
-Finally, to simulate Illumina RNA-seq reads, we use the Polyester simulator. It is run using the default options, generating paired-end reads of 100 nucleotides length. The error model is uniformly distributed at an error rate of 0.5%. The parameters with which Polyester is run inside SQANTISIM are:
+Finally, to simulate Illumina RNA-seq reads, we use the Polyester simulator. It is run using the default options, generating paired-end reads of 100 nucleotides length. The error model is uniformly distributed at an error rate of 0.5%. The parameters with which Polyester is run inside SQANTI-SIM are:
 
 ```
 simulate_experiment_countmat(
@@ -64,14 +64,14 @@ simulate_experiment_countmat(
 
 The output of this tool is the index file with the number of simulated reads for each transcript and the FASTA or FASTQ files with the simulated reads. It also generates a file assigning the simulated read id to the reference transcript it comes from.
 
-**IMPORTANT**. After this step and before running SQANTISIM *eval* you should use your transcript reconstruction pipeline to generate the transcriptome in GTF format. You must input your pipeline the simulated reads generated in this step and the modified reference annotation generated in the *design* step.
+**IMPORTANT**. After this step and before running SQANTI-SIM *eval* you should use your transcript reconstruction pipeline to generate the transcriptome in GTF format. You must input your pipeline the simulated reads generated in this step and the modified reference annotation generated in the *design* step.
 
 ## <a name="use"></a>Usage
 
-SQANTISIM *sim* mode usage:
+SQANTI-SIM *sim* mode usage:
 
 ```
-sqantisim.py sim [-h] --gtf GTF --genome GENOME -i TRANS_INDEX
+sqanti-sim.py sim [-h] --gtf GTF --genome GENOME -i TRANS_INDEX
                         [--read_type {cDNA,dRNA}] [-d DIR] [-k CORES]
                         (--pb | --ont) [--illumina] [--long_count LONG_COUNT]
                         [--short_count SHORT_COUNT] [-s SEED]
@@ -80,7 +80,7 @@ sqantisim.py sim [-h] --gtf GTF --genome GENOME -i TRANS_INDEX
 With the `--help` option you can display a complete description of the arguments:
 
 ```
-sqantisim.py sim parse options
+sqanti-sim.py sim parse options
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -88,7 +88,7 @@ optional arguments:
   --genome GENOME       Reference genome FASTA
   -i TRANS_INDEX, --trans_index TRANS_INDEX
                         File with transcript information generated with
-                        SQANTISIM (*_index.tsv)
+                        SQANTI-SIM (*_index.tsv)
   --read_type {cDNA,dRNA}
                         Read type for NanoSim simulation (if --ont)
   -d DIR, --dir DIR     Directory for output files (default: .)
@@ -113,7 +113,7 @@ optional arguments:
 Running the tool with the minimum input to simulate PacBio reads will look as follows:
 
 ```
-(SQANTISIM.env)$ python sqantisim.py sim \
+(SQANTI-SIM.env)$ python sqanti-sim.py sim \
 			--trans_index prefix_index.tsv \
 			--gtf reference_annotation.gtf \
 			--genome reference_genome.fasta \
@@ -124,9 +124,9 @@ Running the tool with the minimum input to simulate PacBio reads will look as fo
 
 ### Required input
 
-These are the minimum parameters you will need to run `sqantisim.py classif`:
+These are the minimum parameters you will need to run `sqanti-sim.py classif`:
 
-- **Transcript index** file (`-i`): This file is the *prefix_index.tsv* file generated in the previous *design* step. New columns and information will be added to this file, so you should track it and use the most updated version of this file in the next steps of the SQANTISIM pipeline.
+- **Transcript index** file (`-i`): This file is the *prefix_index.tsv* file generated in the previous *design* step. New columns and information will be added to this file, so you should track it and use the most updated version of this file in the next steps of the SQANTI-SIM pipeline.
 - **Reference annotation** in GTF format (`--gtf`): This file must be the same as the one used in the *classif* and *design* steps, so the transcript names and references match properly. An example of a reference transcriptome and its required format is [GENCODE](https://www.gencodegenes.org/).
 - **Reference genome** in FASTA format (`--genome`): This is the reference genome in FASTA format.
 - **Long-read sequencing platform** (`--pb/--ont`): Decide whether to simulate PacBio reads using the IsoSeqSim simulator or ONT reads with the NanoSim simulator. You can choose how many reads simulate with `--long_count`; if not used, it will use the values from the "requested_counts" column from the index file. The number of total reads to simulate will be multiplied by the requested TPM to decide how many reads simulate from each transcript.
@@ -134,8 +134,8 @@ These are the minimum parameters you will need to run `sqantisim.py classif`:
 ### Optional input
 
 - **Illumina reads** simulation (`--illumina`): If used, you will also simulate Illumina RNA-seq reads with the Polyester simulator. You can choose how many reads simulate with `--short_count`; if not used, it will use the values from the "requested_counts" column from the index file.
-- **Output directory**(`-d`): Output directory for output files. SQANTISIM will use the directory where the script was run as the default output directory.
-- **Parallelization**(`-k`): Number of cores to run in parallel. Most SQANTISIM modes have code chunks that can be run in parallel. However the default option is to run SQANTISIM in one single thread.
+- **Output directory**(`-d`): Output directory for output files. SQANTI-SIM will use the directory where the script was run as the default output directory.
+- **Parallelization**(`-k`): Number of cores to run in parallel. Most SQANTI-SIM modes have code chunks that can be run in parallel. However the default option is to run SQANTI-SIM in one single thread.
 
 ## <a name="out"></a>Output explanation
 
@@ -163,7 +163,7 @@ Fasta file of simulated Illumina RNA-seq reads. The header format is the same as
 
 #### prefix_index.tsv
 
-This is the main index file with the structural annotation of the reference transcripts. This file will be requested and modified in each other SQANTISIM mode. It must be parsed using `-i/--trans_index`. After running the SQANTISIM *classif* mode, this file will contain the potential structural category of each transcript. The columns of the *prefix_index.tsv* file are described below:
+This is the main index file with the structural annotation of the reference transcripts. This file will be requested and modified in each other SQANTI-SIM mode. It must be parsed using `-i/--trans_index`. After running the SQANTI-SIM *classif* mode, this file will contain the potential structural category of each transcript. The columns of the *prefix_index.tsv* file are described below:
 1. **transcript_id**: The transcript id of the query transcript taken from the reference annotation.
 2. **gene_id**: The reference gene where this transcript comes from.
 3. **structural_category**: The potential structural category in which this transcript could be classified if simulated as a novel.
@@ -186,7 +186,7 @@ This is the main index file with the structural annotation of the reference tran
 #### Other output generated by default by the simulators
 
 - **ONT_simulated_aligned_error_profile**: Contains all the information of error introduced into each read.
-- **ONT_simulated_aligned_reads.fastq**: Contains all aligned reads. In SQANTISIM, all simulated reads.
-- **ONT_simulated_unaligned_reads.fastq**: Contains all unaligned reads. NanoSim was adapted in SQANTISIM, so all the simulated reads are aligned reads.
+- **ONT_simulated_aligned_reads.fastq**: Contains all aligned reads. In SQANTI-SIM, all simulated reads.
+- **ONT_simulated_unaligned_reads.fastq**: Contains all unaligned reads. NanoSim was adapted in SQANTI-SIM, so all the simulated reads are aligned reads.
 - **PacBio_simulated.tsv**: Structural annotation of each reference transcript and the number of reads simulated.
 - **temp_isoseqsim**: Temporary directory for IsoSeqSim simulation.
