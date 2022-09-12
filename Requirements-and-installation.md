@@ -1,11 +1,11 @@
 ## Installation guide
 
 * [Prerequisites](#prerequisites)
-* [Install SQANTISIM](#installation)
+* [Install SQANTI-SIM](#installation)
 
 ## <a name="prerequisites"></a>Prerequisites
 
-Following dependencies are required for running *SQANTISIM*:
+Following dependencies are required for running *SQANTI-SIM*:
 
 #### Python packages
 
@@ -39,7 +39,7 @@ Following dependencies are required for running *SQANTISIM*:
 * [NanoSim requirements](https://github.com/bcgsc/NanoSim) (Tested with version 3.1.0)
 * [SQANTI3 requirements](https://github.com/ConesaLab/SQANTI3) (Tested with version 5.0)
 
-SQANTISIM has been tested on python 3.7 and R 4.1.2. You can check your python and R versions by:
+SQANTI-SIM has been tested on python 3.7 and R 4.1.2. You can check your python and R versions by:
 
 ```
 python --version
@@ -48,9 +48,9 @@ R --version
 # R version 4.1.2
 ```
 
-## <a name="installation"></a>Install SQANTISIM
+## <a name="installation"></a>Install SQANTI-SIM
 
-The recommended way to install all SQANTISIM dependencies is via Anaconda. [Here](https://docs.anaconda.com/anaconda/install/) is an explanation of how to install Anaconda. Please follow the steps below to avoid errors during installation.
+The recommended way to install all SQANTI-SIM dependencies is via Anaconda. [Here](https://docs.anaconda.com/anaconda/install/) is an explanation of how to install Anaconda. Please follow the steps below to avoid errors during installation.
 
 #### 1. Install and update Anaconda
 
@@ -62,35 +62,35 @@ conda -V
 conda update conda
 ```
 
-#### 2. Download and set up SQANTISIM
+#### 2. Download and set up SQANTI-SIM
 
-Clone the [GitHub repository](https://github.com/jmestret/SQANTISIM) and create the conda environment with the dependencies.
+Clone the [GitHub repository](https://github.com/jmestret/SQANTI-SIM) and create the conda environment with the dependencies.
 
 ```
-git clone https://github.com/jmestret/SQANTISIM
-cd SQANTISIM
-conda env create -f SQANTISIM.conda_env.yml
-conda activate SQANTISIM.env
+git clone https://github.com/jmestret/SQANTI-SIM
+cd SQANTI-SIM
+conda env create -f SQANTI-SIM.conda_env.yml
+conda activate SQANTI-SIM.env
 ```
 
 #### 3. Install cDNA_Cupcake
 
-SQANTISIM makes use of cDNA_Cupcake, which cannot be automatically installed with Anaconda. If you don't have [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake) installed, first activate the SQANTISIM environment and then execute the following commands:
+SQANTI-SIM makes use of cDNA_Cupcake, which cannot be automatically installed with Anaconda. If you don't have [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake) installed, first activate the SQANTI-SIM environment and then execute the following commands:
 
 ```
-(SQANTISIM.env)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
-(SQANTISIM.env)$ cd cDNA_Cupcake
-(SQANTISIM.env)$ python setup.py build
-(SQANTISIM.env)$ python setup.py install
-(SQANTISIM.env)$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence/
-(SQANTISIM.env)$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
+(SQANTI-SIM.env)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+(SQANTI-SIM.env)$ cd cDNA_Cupcake
+(SQANTI-SIM.env)$ python setup.py build
+(SQANTI-SIM.env)$ python setup.py install
+(SQANTI-SIM.env)$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence/
+(SQANTI-SIM.env)$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
 ```
 
-After this, SQANTISIM is ready to use. To use SQANTISIM, just run the scripts directly; it does not require installation for itself. You can check whether the setup is complete by:
+After this, SQANTI-SIM is ready to use. To use SQANTI-SIM, just run the scripts directly; it does not require installation for itself. You can check whether the setup is complete by:
 
 ```
-(SQANTISIM.env)$ python sqantisim.py
+(SQANTI-SIM.env)$ python sqanti-sim.py
 
-# [SQANTISIM] usage: python sqantisim.py <mode> --help
-# [SQANTISIM] modes: classif, preparatory, sim, eval
+# [SQANTI-SIM] usage: python sqanti-sim.py <mode> --help
+# [SQANTI-SIM] modes: classif, preparatory, sim, eval
 ```
