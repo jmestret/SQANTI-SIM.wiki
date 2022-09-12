@@ -1,7 +1,7 @@
 - [Overview](https://github.com/jorgemt98/SQANTI-SIM/wiki/Overview)
 - [Requirements and installation](https://github.com/jorgemt98/SQANTI-SIM/wiki/Requirements-and-installation)
 - [Parameters summary](https://github.com/jorgemt98/SQANTI-SIM/wiki/Parameters-summary)
-- [Run SQANTISIM](https://github.com/jorgemt98/SQANTI-SIM/wiki/Run-SQANTI-SIM)
+- [Run SQANTI-SIM](https://github.com/jorgemt98/SQANTI-SIM/wiki/Run-SQANTI-SIM)
 - [SQANTI-SIM: classif](https://github.com/jorgemt98/SQANTI-SIM/wiki/SQANTI-SIM:-classif)
 - [SQANTI-SIM: design](https://github.com/jorgemt98/SQANTI-SIM/wiki/SQANTI-SIM:-design)
 - [SQANTI-SIM: sim](https://github.com/jorgemt98/SQANTI-SIM/wiki/SQANTI-SIM:-sim)
